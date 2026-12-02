@@ -10,8 +10,8 @@ namespace FSO.SimAntics.NetPlay.Drivers
         private List<VMNetCommand> QueuedCmds;
         private List<VMNetCommand> DeferredCmds;
 
-        private const int INACTIVITY_TICKS_WARN = 15 * 60 * 30;
-        private const int INACTIVITY_TICKS_KICK = 20 * 60 * 30;
+        private const int INACTIVITY_TICKS_WARN = 25 * 60 * 30; // Smoky Hollow: warn after 25 idle minutes
+        private const int INACTIVITY_TICKS_KICK = 30 * 60 * 30; // Smoky Hollow: kick after 30 idle minutes
         private uint ProblemTick;
         private List<VMNetTick> TickBuffer;
 
@@ -557,7 +557,7 @@ namespace FSO.SimAntics.NetPlay.Drivers
             {
                 //direct control / first person streams one of these every tick even when the player
                 //touches nothing, which kept the AFK timeout from ever firing. Only count packets
-                //that carry actual movement input as activity, restoring the 15/20 minute idle
+                //that carry actual movement input as activity, restoring the idle
                 //warn/kick players expect from FreeSO.
                 var dc = (VMNetDirectControlCommand)cmd.Command;
                 if (!dc.Partial && (dc.Input.InputIntensity > 0 || dc.Input.Sprint))

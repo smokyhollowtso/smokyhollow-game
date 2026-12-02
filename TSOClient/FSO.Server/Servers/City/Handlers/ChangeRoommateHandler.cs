@@ -35,6 +35,37 @@ namespace FSO.Server.Servers.City.Handlers
             this.DataService = dataService;
             this.LotServers = lotServers;
             this.Lots = lots;
+
+            // Smoky Hollow: Kinfolk dashboard adds roommates straight to the database; refresh the town's
+            // copy of the lot and tell the lot if it's open, the same as an in-game roommate accept.
+            SHHooks.RoommateAdded = (avatarId, lotId, location) =>
+            {
+                try
+                {
+                    DataService.Invalidate<FSO.Common.DataService.Model.Lot>(location);
+                    using (var da = DAFactory.Get())
+                    {
+                        var lotOwned = da.LotClaims.GetByLotID(lotId);
+                        if (lotOwned != null)
+                        {
+                            var lotServer = LotServers.GetLotServerSession(lotOwned.owner);
+                            if (lotServer != null)
+                            {
+                                lotServer.Write(new NotifyLotRoommateChange()
+                                {
+                                    AvatarId = avatarId,
+                                    LotId = lotId,
+                                    Change = Protocol.Gluon.Model.ChangeType.ADD_ROOMMATE
+                                });
+                            }
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine("[Relatives] could not refresh the lot live (shows after a restart): " + e.Message);
+                }
+            };
         }
 
         private void Status(IVoltronSession session, ChangeRoommateResponseStatus status)

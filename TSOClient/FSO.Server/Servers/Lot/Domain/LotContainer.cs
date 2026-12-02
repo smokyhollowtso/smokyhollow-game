@@ -1175,7 +1175,8 @@ namespace FSO.Server.Servers.Lot.Domain
                     {
                         if (TimeToShutdown == -1)
                         {
-                            TimeToShutdown = (Context.Action == ClaimAction.LOT_CLEANUP) ? 1 : TICKRATE * 40;
+                            // Smoky Hollow: visitors get 5 minutes after the last roommate leaves (kick starts when 10s remain).
+                            TimeToShutdown = (Context.Action == ClaimAction.LOT_CLEANUP) ? 1 : TICKRATE * (5 * 60 + 10);
                         }
 
                         if (--TimeToShutdown < TICKRATE * 10)

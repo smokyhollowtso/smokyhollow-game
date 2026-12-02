@@ -5,17 +5,15 @@ using FSO.Vitaboy;
 namespace FSO.SimAntics.Engine
 {
     /// <summary>
-    /// "Social Bunny" costume, assembled from stock outfit/accessory content (pink dancer
-    /// body + hair, with bunny ear/tail/slipper decoration accessories). Mirrors
+    /// "Social Smoky" costume (was the Social Bunny), assembled from stock outfit content (black bear
+    /// suit body + bear head). Mirrors
     /// VMSuitProvider's JobOutfits registration.
     /// </summary>
     public static class VMSocialBunnySuits
     {
-        private const string BodyOutfitName = "fab981_dancer_pinkg.oft";
-        private const string HeadOutfitName = "fah924_pinkg.oft";
-        private const string EarsDecorationName = "uad001_ah__bunnyear.oft";
-        private const string SlippersDecorationName = "uad001_as__bunnyslippers.oft";
-        private const string TailDecorationName = "uad001_at__bunnytail.oft";
+        // Smoky Hollow: "Social Smoky" wears the stock black bear costume (body + bear head), no extras.
+        private const string BodyOutfitName = "fab920_bears.oft";
+        private const string HeadOutfitName = "fah927_bears.oft";
 
         public static VMOutfitReference GetBodyOutfit()
         {
@@ -37,18 +35,16 @@ namespace FSO.SimAntics.Engine
             bunny.BodyOutfit = GetBodyOutfit();
             bunny.HeadOutfit = GetHeadOutfit();
 
-            bunny.Decoration.Head = ResolveOutfitID(EarsDecorationName);
-            bunny.Decoration.Shoes = ResolveOutfitID(SlippersDecorationName);
-            bunny.Decoration.Tail = ResolveOutfitID(TailDecorationName);
+            // No ears/tail/slippers on the bear; clear any left over from the old bunny costume.
+            bunny.Decoration.Head = 0;
+            bunny.Decoration.Shoes = 0;
+            bunny.Decoration.Tail = 0;
 
             if (!VMEntity.UseWorld || bunny.Avatar == null) return;
 
-            var outfits = Content.Content.Get().AvatarOutfits;
-            if (outfits == null) return;
-
-            bunny.Avatar.DecorationHead = outfits.Get(EarsDecorationName);
-            bunny.Avatar.DecorationShoes = outfits.Get(SlippersDecorationName);
-            bunny.Avatar.DecorationTail = outfits.Get(TailDecorationName);
+            bunny.Avatar.DecorationHead = null;
+            bunny.Avatar.DecorationShoes = null;
+            bunny.Avatar.DecorationTail = null;
         }
 
         private static ulong ResolveOutfitID(string name)

@@ -478,8 +478,8 @@ namespace FSO.SimAntics.Primitives
                     {
                         // Smoky Hollow skill speed rules. temp0 = speed % from the skill globals; we adjust it here.
                         //  Skill lots (6): everyone, full speed (bonuses and the skill lot multiplier apply).
-                        //  Other lots: owner/roommates skill with a hard cap of 97%; guests get 0%,
-                        //  except new neighbors (account <= 14 days) on Welcome lots (7), who get skill-lot speed +10%.
+                        //  Other lots: everyone skills with a cap of 97% (owners/roommates get 144% on Welcome lots),
+                        //  except new neighbors (account <= 14 days) on Welcome lots (7), who get +50 points on top.
                         var cat = context.VM.TSOState.PropertyCategory;
                         if (cat == 6) return VMPrimitiveExitCode.GOTO_TRUE;
                         var speed = context.Thread.TempRegisters[0];
@@ -487,19 +487,22 @@ namespace FSO.SimAntics.Primitives
                         var shAvatar = (context.Caller as VMAvatar) ?? (context.StackObject as VMAvatar);
                         var shState = shAvatar?.TSOState as VMTSOAvatarState;
                         string shWhy;
-                        if (shState != null && shState.Permissions >= VMTSOAvatarPermissions.Roommate)
+                        // New neighbors on Welcome lots are checked first, so the boost applies even if they own or room on that lot.
+                        if (cat == 7 && shState != null && shState.Flags.HasFlag(VMTSOAvatarFlags.SHNewNeighbor))
                         {
-                            if (speed > 97) context.Thread.TempRegisters[0] = 97;
-                            shWhy = "owner/roommate";
-                        }
-                        else if (cat == 7 && shState != null && shState.Flags.HasFlag(VMTSOAvatarFlags.SHNewNeighbor))
-                        {
-                            context.Thread.TempRegisters[0] = (short)Math.Min(32767, speed * 144 / 100); // Skill lot boost (131%, skillobjects tuning 8192:4) +10%
+                            context.Thread.TempRegisters[0] = (short)Math.Min(32767, speed + 50); // Welcome lots already run at skill-lot speed; new neighbors get +50 points
                             shWhy = "new neighbor on Welcome lot";
+                        }
+                        else if (shState != null && shState.Permissions >= VMTSOAvatarPermissions.Roommate)
+                        {
+                            var shCap = (cat == 7) ? 144 : 97; // Welcome lots: up to the skill-lot starting speed; other lots: 97%
+                            if (speed > shCap) context.Thread.TempRegisters[0] = (short)shCap;
+                            shWhy = (cat == 7) ? "owner/roommate on Welcome lot" : "owner/roommate";
                         }
                         else
                         {
-                            context.Thread.TempRegisters[0] = 0;
+                            // Guests can skill a little anywhere (97% cap), so hanging out still counts.
+                            if (speed > 97) context.Thread.TempRegisters[0] = 97;
                             shWhy = (shState == null) ? "no sim found" : "guest";
                         }
                         if (context.VM.GlobalLink != null)

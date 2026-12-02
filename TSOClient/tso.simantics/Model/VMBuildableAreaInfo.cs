@@ -109,7 +109,11 @@ namespace FSO.SimAntics.Model
         public static readonly Dictionary<uint, int> SmokyHollowLotLimits = new Dictionary<uint, int>
         {
             { 13173026, 800 }, // Grindstone Oasis Store
+            { 13173025, 500 }, // Grindstone Oasis II
         };
+
+        /// <summary>Smoky Hollow: every Store lot (category 5) gets at least this many items, for overstock.</summary>
+        public const int SmokyHollowStoreLimit = 800;
 
         public static int GetObjectLimit(VM vm)
         {
@@ -121,6 +125,7 @@ namespace FSO.SimAntics.Model
             var sizeMode = ObjectLimitPerPerson[lotSize + lotFloors];
             var limit = sizeMode * Math.Max(1, lotInfo.Roommates.Count);
             if (SmokyHollowLotLimits.TryGetValue(lotInfo.LotID, out var special)) limit = Math.Max(limit, special);
+            if (vm.TSOState.PropertyCategory == 5) limit = Math.Max(limit, SmokyHollowStoreLimit); // Store lots
             return limit;
         }
 

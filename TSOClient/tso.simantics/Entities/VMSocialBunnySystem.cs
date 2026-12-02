@@ -15,7 +15,7 @@ namespace FSO.SimAntics.Entities
     /// </summary>
     public class VMSocialBunnySystem
     {
-        public const string BUNNY_NAME = "Social Bunny";
+        public const string BUNNY_NAME = "Social Smoky"; // Smoky Hollow: a black bear instead of the Sims 1 bunny
 
         // Motive scale runs -100 (empty, 0%) to +100 (full, 100%); percent = (motive+100)/2.
         // The two thresholds form the spawn/despawn hysteresis: the bunny only appears when the
