@@ -61,6 +61,20 @@ namespace FSO.Server.Api.Core.Controllers
                 //avatar select, or rework the tables
                 var shardOne = api.Shards.GetById(1);
 
+                // Smoky Hollow: turn away out-of-date games with a clear popup. The game sends its own version
+                // stamp (version.txt) here; it has to match the town's. Games from before sh15 send EA's
+                // old fixed text instead, so they get the popup too.
+                var sv = ServerVersion.Get();   // this server's own version.txt, same stamp the game reads
+                var townVersion = string.IsNullOrEmpty(sv.Number) ? (sv.Name ?? "") : (sv.Name ?? "") + "-" + sv.Number;
+                if (!string.IsNullOrEmpty(townVersion) && townVersion != "unknown" && version != townVersion)
+                {
+                    var yours = (version == null || version.StartsWith("Version ")) ? "an older version" : version;
+                    Console.WriteLine("[Update] " + user.username + " tried to log in with " + (version ?? "(none)") + "; town is on " + townVersion);
+                    return ApiResponse.Xml(HttpStatusCode.OK, new XMLErrorMessage("Update Available",
+                        "Smoky Hollow has an update! Close the game, open the Smoky Hollow Launcher (not the game itself) and press UPDATE.\n\n" +
+                        "You have " + yours + ". The town is on " + townVersion + "."));
+                }
+
                 var token = api.JWT.CreateToken(session);
 
                 // The compatibility response advertises the target version (branch + number) to every client;

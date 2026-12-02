@@ -82,7 +82,9 @@ namespace FSO.Client.Regulators
                             new InitialConnectServletRequest
                             {
                                 Ticket = AuthResult.Ticket,
-                                Version = "Version 1.1097.1.0",
+                                // Smoky Hollow: send our real version stamp (version.txt) so the town can
+                                // tell an out-of-date game to update through the launcher.
+                                Version = GlobalSettings.Default.ClientVersion,
                                 // Tell the server our platform so non-Windows clients aren't handed the
                                 // win-x64 in-game patch URL (they update through the launcher instead).
                                 RID = FSOEnvironment.RID

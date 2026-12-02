@@ -696,6 +696,7 @@ These, along with the First and Second place trophies, have been made into four 
    <P g="CDA1C2BD" s="16" p="1350" t="smoky, easel, painting, art, creativity, money" n="Smoky Easel" />
    <P g="32CEA0A0" s="16" p="1560" t="smoky, carving, bear, woodworking, workbench, money, gnome" n="Bear Carving Bench" />
    <P g="4C42F707" s="16" p="700" t="smoky, gym, exercise, weights, body, barnwood, leather" n="Barnwood Weight Machine" />
+   <P g="D9D39493" s="16" p="3000" t="smoky, dance, cage, barnwood, party, lantern" n="Barnwood Dance Cage" />
    <P g="E9024E04" s="13" p="550" t="smoky, table, end table, side table, pedestal, carved, wood" n="Ornate Pedestal Table" />
    <P g="9FC83104" s="13" p="500" t="smoky, table, end table, side table, floral, gilded" n="Floral Gilded Side Table" />
    <P g="D4E42E72" s="13" p="1400" t="smoky, desk, writing desk, partners desk, computer, study, wood" n="Partners Writing Desk" />
@@ -706,6 +707,8 @@ These, along with the First and Second place trophies, have been made into four 
    <P g="BE122F9C" s="17" p="1200" t="smoky, gnome, halloween, pumpkin, witch, garden, statue" n="Pumpkin Patch Gnome" />
    <P g="A3487C14" s="17" p="1200" t="smoky, gnome, halloween, jack-o-lantern, garden, statue" n="Jack-o-Lantern Gnome" />
    <P g="47A70E41" s="17" p="1800" t="smoky, elf, stump, autumn, umbrella, garden, statue" n="Autumn Stump Sitter" />
-   <P g="F61FEC6C" s="16" p="7000" t="smoky, piano, creativity, music, lodge" n="Lodge Grand Piano" />
+   <P g="DDE72A2F" s="16" p="15000" t="smoky, piano, creativity, music, walnut, grand" n="Walnut Parlor Grand" />
+   <P g="E8FF891E" s="15" p="6500" t="smoky, pool, billiards, table, brown, games, fun" n="Saddle Brown Pool Table" />
+   <P g="899A8EBE" s="15" p="6500" t="smoky, pool, billiards, table, blue, bluegrass, games, fun" n="Bluegrass Pool Table" />
    <P g="5AAF59A4" s="19" p="450" t="smoky, lamp, floor lamp, elk, lodge, light" n="Elk Ridge Floor Lamp" />
 </Catalog>
