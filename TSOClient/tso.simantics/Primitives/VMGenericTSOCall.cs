@@ -527,6 +527,15 @@ namespace FSO.SimAntics.Primitives
                             && shPay.Flags.HasFlag(VMTSOAvatarFlags.SHNewNeighbor)) ? 150 : 100);
                         return VMPrimitiveExitCode.GOTO_TRUE;
                     }
+                case VMGenericTSOCallMode.SHRealDayInTemp0:
+                    {
+                        // Smoky Hollow farm: the real-world day (Eastern time) in temp0 as days since Jan 1 2026, and the hour in temp1.
+                        // Uses the VM clock (synced by the server), so the server and every client get the same answer.
+                        var shNow = context.VM.Context.Clock.UTCNow.AddHours(-5);
+                        context.Thread.TempRegisters[0] = (short)(shNow.Date - new DateTime(2026, 1, 1)).TotalDays;
+                        context.Thread.TempRegisters[1] = (short)shNow.Hour;
+                        return VMPrimitiveExitCode.GOTO_TRUE;
+                    }
                 case VMGenericTSOCallMode.FSOShowCheckTreeTooltipTemp0Temp1:
                     {
                         // Show the string in STR#[temp 0][temp 1] as a tooltip for this object on hover.

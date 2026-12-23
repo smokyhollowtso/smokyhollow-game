@@ -32,6 +32,9 @@ namespace FSO.SimAntics.Engine
         /// </summary>
         public static void ApplyBunnyCostume(VMAvatar bunny)
         {
+            // Smoky Hollow: the "bears" costume follows skin tone - light is a white bear, medium brown,
+            // dark the black bear. Smoky is a black bear, so always dark.
+            bunny.SkinTone = AppearanceType.Dark;
             bunny.BodyOutfit = GetBodyOutfit();
             bunny.HeadOutfit = GetHeadOutfit();
 

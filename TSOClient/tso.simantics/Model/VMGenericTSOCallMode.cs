@@ -89,6 +89,7 @@
 
         //Smoky Hollow
         SHSkillSpeedRule = 200, //temp0 = skill speed %, returns it adjusted for this lot (see VMGenericTSOCall)
-        SHPayoutRule = 201 //returns payout % for this Sim and lot in temp0 (see VMGenericTSOCall)
+        SHPayoutRule = 201, //returns payout % for this Sim and lot in temp0 (see VMGenericTSOCall)
+        SHRealDayInTemp0 = 202 //farm: real day (Eastern, days since Jan 1 2026) in temp0, hour in temp1
     }
 }

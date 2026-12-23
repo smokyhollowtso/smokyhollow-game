@@ -59,7 +59,7 @@ namespace FSO.SimAntics.Entities
                 }
 
                 bunniesByTarget[targetId] = bunny;
-                if (bunny.Name != BUNNY_NAME)
+                if (bunny.Name != BUNNY_NAME || bunny.SkinTone != FSO.Vitaboy.AppearanceType.Dark)
                 {
                     bunny.Name = BUNNY_NAME;
                     VMSocialBunnySuits.ApplyBunnyCostume(bunny);
